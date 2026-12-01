@@ -51,26 +51,39 @@ import ProjectDiagram from './ProjectDiagram.astro';
   .card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); transform: translateY(-2px); }
   .card.flip .media { order: 2; }
   .media {
-    position: relative; min-height: 280px; display: grid; place-items: center; padding: 24px;
+    position: relative; min-width: 0; min-height: 280px; display: grid; place-items: center; padding: 24px;
     background:
       linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 14%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)),
       var(--surface-2);
   }
-  .media-num { position: absolute; left: 20px; bottom: 12px; font-size: 3.4rem; font-weight: 800; color: color-mix(in srgb, var(--text) 10%, transparent); pointer-events: none; }
-  .body { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
-  h3 { font-size: 1.5rem; }
-  .role { color: var(--accent); font-size: 0.9rem; margin: -6px 0 0; }
-  dl { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 8px 14px; font-size: 0.95rem; }
-  dt { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px; }
+  .media-num {
+    position: absolute; left: 16px; bottom: 12px;
+    font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500;
+    color: var(--muted); opacity: 0.6; pointer-events: none;
+  }
+  .body { min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  h3 { font-size: 1.25rem; }
+  .role { font-family: var(--font-mono); color: var(--accent); font-size: 0.8rem; margin: -4px 0 0; }
+  dl { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 8px 12px; font-size: 0.9rem; line-height: 1.55; }
+  dt {
+    font-family: var(--font-mono); color: var(--muted); font-weight: 500;
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px;
+  }
   dd { margin: 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
-  .more { color: var(--accent-2); font-size: 0.92rem; font-weight: 600; margin-left: 4px; }
+  .more { color: var(--accent-2); font-size: 0.86rem; font-weight: 500; margin-left: 4px; }
   .more:hover { text-decoration: underline; }
   @media (max-width: 820px) {
     .card { grid-template-columns: 1fr; }
     .card.flip .media { order: 0; }
-    .media { min-height: 220px; padding: 18px; }
-    .body { padding: 24px; }
+    .media { min-height: 200px; padding: 18px; }
+    .body { padding: 22px; }
+  }
+  @media (max-width: 520px) {
+    .media { min-height: 170px; padding: 14px; }
+    .body { padding: 18px; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dt { padding-top: 6px; }
   }
 </style>

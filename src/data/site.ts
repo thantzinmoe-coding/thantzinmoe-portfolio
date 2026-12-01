@@ -22,6 +22,7 @@ export const profile = {
 export const nav = [
   { label: 'Projects', href: '/#projects' },
   { label: 'Skills', href: '/#skills' },
+  { label: 'Certificates', href: '/#certificates' },
   { label: 'Lab', href: '/#lab' },
   { label: 'Contact', href: '/#contact' },
 ];
@@ -242,6 +243,48 @@ export const toolbox: { title: string; items: { name: string; level: SkillLevel 
       { name: 'GitHub Actions', level: 'familiar' },
       { name: 'Redis', level: 'familiar' },
     ],
+  },
+];
+
+export type Certificate = {
+  title: string;
+  award: string;
+  issuer: string;
+  date: string;
+  description: string;
+  image: string;
+  project?: string;
+};
+
+export const certificates: Certificate[] = [
+  {
+    title: 'Korea-ASEAN AI Youth Festa 2026',
+    award: 'Certificate of Participation',
+    issuer: 'NIPA · DOST · AECT (Metro Manila, Philippines)',
+    date: 'Nov 2026',
+    description:
+      'Represented AgroGuard at the 2026 Korea-ASEAN AI Development & Startup Competition in Bonifacio Global City.',
+    image: '/certificates/korea-asean-ai-youth-festa-2026.jpg',
+    project: 'AgroGuard',
+  },
+  {
+    title: 'UIT Innovative Hackathon 2026',
+    award: 'Honorable Mention',
+    issuer: 'University of Information Technology (UIT)',
+    date: 'Jul 2026',
+    description:
+      'Awarded to Team Binary Brain for building AgroGuard during the 2025–2026 Academic Year hackathon (22–24 July 2026).',
+    image: '/certificates/uit-hackathon-2026.jpg',
+    project: 'AgroGuard',
+  },
+  {
+    title: 'Myanmar Science Festival 2025 HackAtom',
+    award: 'Second Prize',
+    issuer: 'UIT · Yangon Technological University',
+    date: 'Nov 2025',
+    description:
+      'Certificate of Appreciation for winning Second Prize as a team member in the Myanmar Science Festival 2025 HackAtom Competition.',
+    image: '/certificates/myanmar-science-festival-2025.jpg',
   },
 ];
 
