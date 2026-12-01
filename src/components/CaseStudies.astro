@@ -1,0 +1,76 @@
+---
+import { projects } from '../data/site';
+import ProjectDiagram from './ProjectDiagram.astro';
+---
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Flagship work</div>
+      <h2>Case studies</h2>
+      <p>Three production-grade systems, each with the problem, the approach, and the outcome.</p>
+    </div>
+
+    <div class="list">
+      {projects.map((p, i) => (
+        <article class:list={['card', { flip: i % 2 === 1 }]}>
+          <div class="media">
+            <ProjectDiagram id={p.diagramId} />
+            <span class="media-num" aria-hidden="true">0{i + 1}</span>
+          </div>
+          <div class="body">
+            <h3>{p.title}</h3>
+            <p class="role">{p.role}</p>
+            <dl>
+              <dt>Problem</dt><dd>{p.problem}</dd>
+              <dt>Solution</dt><dd>{p.solution}</dd>
+              <dt>Result</dt><dd>{p.result}</dd>
+            </dl>
+            <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
+            <div class="links">
+              {p.demo && (
+                <a class="btn btn-primary btn-sm" href={p.demo} target="_blank" rel="noopener">Live Demo</a>
+              )}
+              <a class="btn btn-sm" href={p.repo} target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="more" href={p.caseStudy}>Read case study →</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .list { display: grid; gap: 28px; }
+  .card {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); transform: translateY(-2px); }
+  .card.flip .media { order: 2; }
+  .media {
+    position: relative; min-height: 280px; display: grid; place-items: center; padding: 24px;
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 14%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)),
+      var(--surface-2);
+  }
+  .media-num { position: absolute; left: 20px; bottom: 12px; font-size: 3.4rem; font-weight: 800; color: color-mix(in srgb, var(--text) 10%, transparent); pointer-events: none; }
+  .body { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  h3 { font-size: 1.5rem; }
+  .role { color: var(--accent); font-size: 0.9rem; margin: -6px 0 0; }
+  dl { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 8px 14px; font-size: 0.95rem; }
+  dt { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px; }
+  dd { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+  .more { color: var(--accent-2); font-size: 0.92rem; font-weight: 600; margin-left: 4px; }
+  .more:hover { text-decoration: underline; }
+  @media (max-width: 820px) {
+    .card { grid-template-columns: 1fr; }
+    .card.flip .media { order: 0; }
+    .media { min-height: 220px; padding: 18px; }
+    .body { padding: 24px; }
+  }
+</style>

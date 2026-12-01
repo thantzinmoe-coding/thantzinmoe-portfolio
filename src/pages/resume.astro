@@ -1,0 +1,203 @@
+---
+// Print-ready A4 resume. Open /resume in the browser, or export to PDF with:
+//   npm run resume:pdf   (dev server must be running)
+// Replace the placeholder text below. To use a real photo, drop it at
+// public/profile.jpg and set `photo` to '/profile.jpg'.
+const photo: string | null = '/profile.jpg';
+
+const r = {
+  name: 'Thant Zin Moe',
+  title: 'AI Engineer',
+  contact: [
+    { icon: 'mail', text: 'tmoe8123@gmail.com' },
+    { icon: 'web', text: 'github.com/thantzinmoe-coding' },
+    { icon: 'linkedin', text: 'linkedin.com/in/thant-zin-moe-coding' },
+    { icon: 'pin', text: 'Myanmar (UTC+6:30)' },
+  ],
+  skills: [
+    { label: 'AI & ML', value: 'PyTorch, ONNX, scikit-learn, LLM APIs' },
+    { label: 'Backend', value: 'Python (FastAPI), Java (Spring Boot), PHP 8' },
+    { label: 'Frontend', value: 'React, TypeScript, Astro, Tailwind CSS' },
+    { label: 'Data & Ops', value: 'PostgreSQL/PostGIS, MySQL, MongoDB, Redis, Docker' },
+  ],
+  languages: ['English', 'Burmese (Native)'],
+  profile:
+    'Computer Science undergraduate at the University of Information Technology (UIT) and aspiring AI Engineer building end-to-end machine learning, computer vision, and LLM-powered systems. Experienced in shipping PyTorch/ONNX inference services, churn and recommendation pipelines, and full-stack FastAPI, Spring Boot, and React applications.',
+  education: [
+    {
+      title: 'Bachelor of Computer Science',
+      place: 'University of Information Technology (UIT)',
+      years: 'Expected Graduation: Nov 2027',
+    },
+  ],
+  projects: [
+    {
+      title: 'AgroGuard',
+      stack: 'Python · PyTorch / ONNX · FastAPI · React · PostGIS · MongoDB',
+      bullets: [
+        'Built a 5-group plant disease CV classifier (PyTorch MobileNetV3-Large / ONNX Runtime / YOLO) covering 86 classes across 25 ASEAN crops with photo-quality gating and Not_A_Plant rejection.',
+        'Implemented bilingual (EN/MY) LLM farming chat with topic guardrails, satellite NDVI monitoring, and a multi-agent pre-harvest deliberation council.',
+      ],
+    },
+    {
+      title: 'Gym Management System',
+      stack: 'FastAPI · scikit-learn · Spring Boot 3.5 · React 18 · MySQL · Redis',
+      bullets: [
+        'Engineered a leakage-guarded 34-feature temporal pipeline and 30-day churn prediction API (0.92 ROC-AUC, 0.62 PR-AUC) with plain-language reason codes.',
+        'Built a 6-factor churn-aware hybrid package recommender (89% top-pick goal match, 81% top-3 hit rate) integrated with Spring Boot 3.5 and STOMP WebSocket chat.',
+      ],
+    },
+    {
+      title: 'Doctor Appointment System',
+      stack: 'PHP 8.2 · DDD / Hexagonal · MySQL 8 · Redis · Docker',
+      bullets: [
+        'Refactored a bilingual healthcare booking platform into a 7-bounded-context Modular Monolith with CQRS buses verified by Deptrac and 8 automated test suites.',
+        'Implemented Redis SHA-256 OTP verification, Cloudinary media resolution, and Brevo transactional email serving 32 hospitals and 71 specialist doctors.',
+      ],
+    },
+  ],
+};
+
+const icons: Record<string, string> = {
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z',
+  web: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3a15.7 15.7 0 0 0-1.4-6A8 8 0 0 1 18.9 11zM12 4c.8 1.1 1.6 3.1 1.9 7h-3.8C10.4 7.100 11.200 5.100 12 4zM4.600 13h3a15.700 15.700 0 0 0 1.400 6A8 8 0 0 1 4.600 13zm3-2h-3A8 8 0 0 1 9 5a15.700 15.700 0 0 0-1.400 6zM12 20c-.8-1.100-1.600-3.100-1.900-7h3.800c-.3 3.900-1.100 5.900-1.900 7zm3-1a15.700 15.700 0 0 0 1.400-6h3A8 8 0 0 1 15 19z',
+  linkedin: 'M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z',
+  mail: 'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z',
+  pin: 'M12 2a7 7 0 0 0-7 7c0 5.250 7 13 7 13s7-7.750 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z',
+  user: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z',
+  edu: 'M12 3 1 9l11 6 9-4.900V17h2V9L12 3zM5 13.200v4L12 21l7-3.800v-4L12 17l-7-3.800z',
+  work: 'M20 6h-4V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM10 4h4v2h-4V4z',
+  code: 'M9.400 16.600 4.800 12l4.600-4.600L8 6l-6 6 6 6 1.400-1.400zm5.200 0 4.600-4.600-4.600-4.600L16 6l6 6-6 6-1.400-1.400z',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{r.name} — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="page">
+      <aside class="side">
+        <div class="photo">
+          {photo
+            ? <img src={photo} alt={r.name} />
+            : <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.user} /></svg>}
+        </div>
+
+        <h3 class="pill">Contact</h3>
+        <ul class="contact">
+          {r.contact.map((c) => (
+            <li><svg viewBox="0 0 24 24"><path d={icons[c.icon]} /></svg><span>{c.text}</span></li>
+          ))}
+        </ul>
+
+        <h3 class="pill">Skills</h3>
+        <ul class="skills">
+          {r.skills.map((s) => (
+            <li><b>{s.label}</b><span>{s.value}</span></li>
+          ))}
+        </ul>
+
+        <h3 class="pill">Languages</h3>
+        <ul class="langs">
+          {r.languages.map((l) => <li>{l}</li>)}
+        </ul>
+      </aside>
+
+      <main class="main">
+        <header class="name">
+          <h1>{r.name}</h1>
+          <p>{r.title}</p>
+        </header>
+
+        <section>
+          <h2><svg viewBox="0 0 24 24"><path d={icons.user} /></svg>Profile</h2>
+          <p class="text">{r.profile}</p>
+        </section>
+
+        <section>
+          <h2><svg viewBox="0 0 24 24"><path d={icons.edu} /></svg>Education</h2>
+          {r.education.map((e) => (
+            <div class="item">
+              <b>{e.title}</b>
+              <div>{e.place}</div>
+              <div class="years">• {e.years}</div>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h2><svg viewBox="0 0 24 24"><path d={icons.code} /></svg>Projects</h2>
+          {r.projects.map((p) => (
+            <div class="item">
+              <b>{p.title}</b> <span class="years">· {p.stack}</span>
+              <ul class="bul">{p.bullets.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          ))}
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e9edf3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #0b3a5b; font-size: 9.5pt; line-height: 1.45; }
+
+  .page {
+    width: 210mm; height: 297mm; margin: 0 auto; display: grid; grid-template-columns: 76mm 1fr;
+    background: linear-gradient(160deg, #ffffff 0%, #eef1f8 100%); overflow: hidden; position: relative;
+  }
+  @media screen { .page { margin: 24px auto; box-shadow: 0 10px 40px rgba(0,0,0,.15); } }
+  @media print { html, body { background: none; } }
+
+  .side {
+    background: #0b3a5b; color: #fff; margin: 5mm 0 5mm 5mm; padding: 10mm 7mm; border-radius: 4mm 0 0 4mm;
+    display: flex; flex-direction: column; gap: 5mm;
+  }
+  .photo {
+    width: 48mm; height: 48mm; border-radius: 50%; border: 1.2mm solid #fff; background: #1d5a85;
+    margin: 0 auto 2mm; overflow: hidden; display: grid; place-items: center;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); }
+  .photo svg { width: 60%; height: 60%; fill: #9cc3e0; }
+
+  .pill {
+    margin: 2mm 0 0; padding: 2mm 0; text-align: center; font-size: 12pt; font-weight: 700;
+    border: .4mm solid #fff; border-radius: 99px;
+  }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3mm; font-size: 9pt; }
+  .contact li { display: flex; align-items: center; gap: 3mm; word-break: break-word; }
+  .contact svg { width: 5mm; height: 5mm; fill: #fff; flex: none; }
+  .skills li { display: grid; }
+  .skills b { font-weight: 600; }
+  .skills span { color: #cfe3f2; }
+  .langs { list-style: disc !important; padding-left: 5mm !important; font-weight: 600; }
+
+  .main { padding: 5mm 5mm 5mm 0; display: flex; flex-direction: column; gap: 5mm; }
+
+  .name { background: #0b4d7c; color: #fff; padding: 8mm 7mm; margin-top: 0; }
+  .name h1 { margin: 0; font-size: 26pt; font-weight: 700; line-height: 1.15; }
+  .name p { margin: 2mm 0 0; font-size: 12pt; font-weight: 400; }
+
+  section { display: grid; gap: 2.5mm; }
+  section h2 {
+    margin: 0; background: #0b4d7c; color: #fff; display: flex; align-items: center; gap: 3mm;
+    padding: 2.5mm 7mm; font-size: 14pt; font-weight: 700;
+  }
+  section h2 svg { width: 6mm; height: 6mm; fill: #fff; }
+  section > p, section > .item { margin: 0 7mm 0 7mm; }
+  .text { margin: 0 7mm; }
+  .item { display: block; }
+  .item b { font-weight: 700; }
+  .years { color: #4d6f89; }
+  .bul { margin: 1.5mm 0 0; padding-left: 5mm; font-size: 9pt; }
+</style>
