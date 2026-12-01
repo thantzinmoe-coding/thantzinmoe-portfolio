@@ -6,7 +6,8 @@ export const profile = {
   headline: 'I design and ship production AI systems end-to-end.',
   subtext:
     'AI Engineer focused on computer vision, LLM pipelines, and predictive ML systems — backed by full-stack APIs in Python, Java, TypeScript, and Docker.',
-  email: 'tmoe8123@gmail.com',
+  email: 'thantzinmoe893@gmail.com',
+  phone: '+959975161085',
   github: 'https://github.com/thantzinmoe-coding',
   linkedin: 'https://www.linkedin.com/in/thant-zin-moe-coding',
   resume: '/resume.pdf',
