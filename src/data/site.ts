@@ -63,7 +63,7 @@ export const projects: Project[] = [
     result:
       'Classifies 86 plant classes across 25 ASEAN crops (with Not_A_Plant background rejection and photo-quality gating) while running lightweight ONNX inference in containerized production alongside PostGIS and MongoDB GridFS.',
     stack: ['Python', 'PyTorch / ONNX', 'FastAPI', 'React', 'PostgreSQL / PostGIS', 'MongoDB'],
-    demo: 'https://agroguard-v1.netlify.app',
+    demo: 'https://agroguard-rna.pages.dev',
     repo: 'https://github.com/thantzinmoe-coding/AgroGuard',
     repos: [
       { label: 'AgroGuard Monorepo', url: 'https://github.com/thantzinmoe-coding/AgroGuard' },
