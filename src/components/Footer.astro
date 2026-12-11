@@ -9,6 +9,12 @@ import { profile } from '../data/site';
       <h2>Let's talk.</h2>
       {profile.about.map((p) => <p>{p}</p>)}
       <p class="learning">{profile.learning}</p>
+      <dl class="facts">
+        <dt>Education</dt>
+        <dd>{profile.education.degree} · {profile.education.institution} ({profile.education.expected})</dd>
+        <dt>Languages</dt>
+        <dd>{profile.languages.join(' · ')}</dd>
+      </dl>
     </div>
     <div class="contact">
       <div class="person">
@@ -41,6 +47,15 @@ import { profile } from '../data/site';
   h2 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); margin-bottom: 14px; }
   .story p { color: var(--muted); max-width: 60ch; margin: 0 0 12px; font-size: 0.9375rem; }
   .story .learning { color: var(--text); }
+  .facts {
+    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; font-size: 0.875rem; max-width: 60ch;
+  }
+  .facts dt {
+    font-family: var(--font-mono); color: var(--muted); font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px;
+  }
+  .facts dd { margin: 0; color: var(--text); }
   .contact { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .person { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
   .avatar {
@@ -57,6 +72,10 @@ import { profile } from '../data/site';
   @media (max-width: 820px) {
     .wrap { grid-template-columns: 1fr; gap: 28px; }
     .copy { margin-top: 32px; }
+  }
+  @media (max-width: 520px) {
+    .facts { grid-template-columns: 1fr; gap: 2px; }
+    .facts dt { padding-top: 6px; }
   }
 </style>
 

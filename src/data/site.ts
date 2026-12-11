@@ -12,6 +12,12 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/thant-zin-moe-coding',
   resume: '/resume.pdf',
   location: 'Myanmar (UTC+6:30)',
+  education: {
+    degree: 'Bachelor of Computer Science (Knowledge Engineering)',
+    institution: 'University of Information Technology (UIT)',
+    expected: 'Expected Graduation: Nov 2027',
+  },
+  languages: ['English (Fluent)', 'Burmese (Native)'],
   learning:
     'Currently exploring: multimodal RAG, lightweight ONNX/edge inference, and agentic evaluation.',
   about: [
