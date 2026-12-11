@@ -7,7 +7,7 @@ interface Props {
   description?: string;
 }
 const {
-  title = `${profile.name} — AI Engineer`,
+  title = `${profile.name} — ${profile.role}`,
   description = profile.subtext,
 } = Astro.props;
 ---

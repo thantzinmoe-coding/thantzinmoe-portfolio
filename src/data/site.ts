@@ -1,11 +1,12 @@
 export const profile = {
   name: 'Thant Zin Moe',
   shortName: 'TZM',
+  role: 'Knowledge Engineering Undergraduate Student at UIT',
   photo: '/profile.jpg',
-  status: 'Open to AI Engineer roles',
+  status: 'Knowledge Engineering Undergraduate Student at UIT',
   headline: 'I design and ship production AI systems end-to-end.',
   subtext:
-    'AI Engineer focused on computer vision, LLM pipelines, and predictive ML systems — backed by full-stack APIs in Python, Java, TypeScript, and Docker.',
+    'Knowledge Engineering undergraduate student at UIT focused on computer vision, LLM pipelines, and predictive ML systems — backed by full-stack APIs in Python, Java, TypeScript, and Docker.',
   email: 'thantzinmoe893@gmail.com',
   phone: '+959975161085',
   github: 'https://github.com/thantzinmoe-coding',
@@ -21,7 +22,7 @@ export const profile = {
   learning:
     'Currently exploring: multimodal RAG, lightweight ONNX/edge inference, and agentic evaluation.',
   about: [
-    'I am an AI Engineer who enjoys taking models out of notebooks and shipping them inside reliable, user-facing products — from PyTorch/ONNX vision classifiers and bilingual LLM assistants to churn-prediction microservices.',
+    'I am a Knowledge Engineering undergraduate student at the University of Information Technology (UIT) who enjoys taking models out of notebooks and shipping them inside reliable, user-facing products — from PyTorch/ONNX vision classifiers and bilingual LLM assistants to churn-prediction microservices.',
     'Across recent projects I have built FastAPI ML backends, multi-agent deliberation workflows, and full-stack web applications with PostgreSQL, MongoDB, MySQL, Redis, and Docker.',
   ],
 };
