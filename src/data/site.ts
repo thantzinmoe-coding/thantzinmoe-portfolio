@@ -170,7 +170,7 @@ export const projects: Project[] = [
     result:
       'Enforced strict module boundaries via ArchitectureTest and deptrac.yaml across 8 test suites, powering 32 hospitals, 71 specialist doctors, and 350+ weekly schedule slots in a cloud-ready Docker/Railway deployment.',
     stack: ['PHP 8.2', 'DDD / Hexagonal', 'MySQL 8', 'Redis', 'Docker', 'Bootstrap 5'],
-    demo: 'https://doctorappointmentsystemphp-production.up.railway.app',
+    demo: 'https://doctor-appointment-system-php.pages.dev',
     repo: 'https://github.com/thantzinmoe-coding/doctor_appointment_system_php',
     repos: [
       {
